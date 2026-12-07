@@ -39,6 +39,12 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(rows[0], ('2026-01-02', 'gpt-4o', 1000, 500))
         self.assertEqual(len(rows), 4)
 
+    def test_rejects_negative_tokens(self):
+        bad = self.root / 'bad.jsonl'
+        bad.write_text(json.dumps({'timestamp': '2026-01-04T00:00:00Z', 'model': 'gpt-4o', 'prompt_tokens': -1}) + chr(10), encoding='utf-8')
+        with self.assertRaises(ValueError):
+            list(parse_usage(bad))
+
     def test_summarize_day(self):
         conn = self._conn()
         rows, unknown = summarize(conn, load_prices(self.prices), 'day')
