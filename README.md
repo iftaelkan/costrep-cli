@@ -70,4 +70,4 @@ python -m unittest discover -s tests -v
 
 Costs use USD per 1,000,000 tokens. Unknown models are shown at zero unless `--strict` is set.
 
-The SQLite table stores day, model, prompt tokens, and completion tokens; aggregation happens in SQL and Python. Use `--db report.db` to keep the table between runs.
+The SQLite table stores day, model, prompt tokens, and completion tokens; aggregation happens in SQL and Python. Use `--db report.db` to keep the table between runs; cron jobs should use an absolute path.
